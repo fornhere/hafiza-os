@@ -1,41 +1,16 @@
-# Obsidian'ın kişisel/geçici dosyaları — içerik değil, pencere düzeni
-.obsidian/workspace.json
-.obsidian/workspace-mobile.json
-.obsidian/cache
-.trash/
-
-# Oturum durumu — sayaç, başlangıç saati, ihmal işareti (kalıcı değil)
-.claude/durum/
-gelen-kutusu/codex-oturumları/.state/
-gelen-kutusu/codex-oturumları/.lock
-günlük/hafıza-makbuzları/
-
-# --- Sır dosyaları — asla takip edilmez ---
-# Anahtarlar bu deponun dışında yaşar (bkz. komuta/anahtarlar.md).
-# Yine de bir kopya buraya düşerse git görmesin.
+# Sır dosyaları: asla takip edilmez
 .env
 .env.*
-!.env.example
 *.env
 keys.env
 secrets.json
 credentials.json
-client_secret*.json
 token.json
-token.pickle
-service-account*.json
 *.pem
 *.key
-!*.public.key
-.aws/
-.npmrc
 
-# Private semantic advisor config and derived scores
-.cache/jev/
-komuta/jev.json
-
-# Local setup metadata and bytecode
-komuta/mem0.json
-komuta/kurulum-sonucu.json
+# Yerel çalışma ve önbellek
+.claude/
+error.log
 __pycache__/
 *.pyc
