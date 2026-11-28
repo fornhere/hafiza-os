@@ -25,9 +25,12 @@ def ayar_dosyalari(home, codex_home=None):
             home / '.gemini' / 'config' / 'hooks.json', home / '.gemini' / 'GEMINI.md']
 
 
-def kalan_izler(eski, home, codex_home=None):
+def kalan_izler(eski, home, codex_home=None, *, yazilislar=()):
+    # Aynı klasörün birden çok yazılışı olabilir (/var ↔ /private/var, RUNNER~1 ↔ runneradmin);
     # JSON ayarları yolu kaçışlı da saklayabilir: "Haf\u0131za", "C:\\Users".
-    needles = {str(eski), json.dumps(str(eski))[1:-1], json.dumps(str(eski), ensure_ascii=False)[1:-1]}
+    needles = set()
+    for yol in {str(eski), *map(str, yazilislar)}:
+        needles |= {yol, json.dumps(yol)[1:-1], json.dumps(yol, ensure_ascii=False)[1:-1]}
     found = []
     for p in ayar_dosyalari(home, codex_home):
         try:
@@ -86,7 +89,8 @@ def main(argv=None):
         for s in sidecars:
             if s.exists():
                 print(f'  Sahiplik kaydı (hook temizlendikten sonra silinebilir): {s}')
-    izler = kalan_izler(eski, a.home, a.codex_home)
+    izler = kalan_izler(eski, a.home, a.codex_home,
+                        yazilislar=(os.path.abspath(a.eski.expanduser()), a.eski.expanduser()))
     if izler:
         print('\nEski kasa yolu hâlâ geçiyor (kurucunun sahiplenmediği, elle eklenmiş girdiler olabilir):')
         for p, n in izler:

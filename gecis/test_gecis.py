@@ -147,7 +147,7 @@ class GlobalBlokTest(unittest.TestCase):
             quiet(global_blok.main, args)
             once = claude.read_text(encoding='utf-8')
             self.assertIn(global_blok.START, once)
-            self.assertIn(str(kasa), once)
+            self.assertIn(str(kasa.resolve()), once)
             self.assertIn('# Benim kurallarım', once)
             quiet(global_blok.main, args)
             self.assertEqual(claude.read_text(encoding='utf-8'), once)
